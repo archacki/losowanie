@@ -7,7 +7,7 @@
   <style>
     body {
       font-family: 'MedievalSharp', sans-serif;
-      background: linear-gradient(to bottom, #0a1628 0%, #1a2a4a 50%, #2a3a5a 100%);
+      background: linear-gradient(to bottom, #0a1a33 0%, #1a3a5c 50%, #2d5a85 100%);
       color: #fff;
       text-align: center;
       padding: 50px;
@@ -16,7 +16,6 @@
       min-height: 100vh;
     }
 
-    /* Efekt śniegu */
     .snowflake {
       position: fixed;
       top: -10px;
@@ -25,33 +24,23 @@
       pointer-events: none;
       z-index: 1;
       animation: fall linear infinite;
-      text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+      text-shadow: 0 0 6px rgba(200, 230, 255, 0.9);
     }
 
     @keyframes fall {
       to {
-        transform: translateY(100vh);
+        transform: translateY(100vh) rotate(360deg);
       }
     }
 
-    /* Zimowe ozdoby */
     .winter-decoration {
       position: fixed;
       pointer-events: none;
       z-index: 5;
     }
 
-    .icicle {
-      position: absolute;
-      width: 0;
-      height: 0;
-      border-left: 10px solid transparent;
-      border-right: 10px solid transparent;
-      border-top: 40px solid rgba(200, 230, 255, 0.7);
-    }
-
     h1 {
-      text-shadow: 0 0 20px rgba(135, 206, 250, 0.8), 0 0 30px rgba(135, 206, 250, 0.5);
+      text-shadow: 0 0 20px rgba(173, 216, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.5);
       position: relative;
       z-index: 10;
     }
@@ -62,10 +51,10 @@
       height: 120px;
       margin: 0 auto;
       overflow: hidden;
-      border: 3px solid #b8d4ff;
+      border: 3px solid #a8d8ff;
       border-radius: 10px;
-      background: rgba(34, 34, 34, 0.9);
-      box-shadow: 0 0 30px rgba(135, 206, 250, 0.5), inset 0 0 20px rgba(135, 206, 250, 0.2);
+      background: rgba(10, 25, 50, 0.9);
+      box-shadow: 0 0 30px rgba(168, 216, 255, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.15);
       z-index: 10;
     }
 
@@ -79,8 +68,8 @@
       height: 120px;
       text-align: center;
       font-size: 15px;
-      background: rgba(51, 51, 51, 0.9);
-      border-right: 1px solid #555;
+      background: rgba(15, 35, 65, 0.9);
+      border-right: 1px solid #2d5a85;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -111,9 +100,9 @@
     #result {
       margin-top: 30px;
       font-size: 22px;
-      color: #ffeb3b;
+      color: #e6f4ff;
       display: none;
-      text-shadow: 0 0 15px rgba(255, 235, 59, 0.8);
+      text-shadow: 0 0 15px rgba(173, 216, 255, 0.9);
       position: relative;
       z-index: 10;
     }
@@ -122,7 +111,7 @@
       display: block;
       margin-top: 10px;
       font-size: 14px;
-      color: #cce7ff;
+      color: #b8d8f0;
     }
 
     button {
@@ -130,19 +119,19 @@
       padding: 12px 28px;
       font-size: 18px;
       font-family: 'MedievalSharp', sans-serif;
-      background: linear-gradient(to bottom, #e8f4ff, #b8d4ff);
-      color: #000;
-      border: 2px solid #87ceeb;
+      background: linear-gradient(to bottom, #e6f4ff, #a8d8ff);
+      color: #0a1a33;
+      border: 2px solid #5aa9e6;
       border-radius: 10px;
       cursor: pointer;
-      box-shadow: 0 0 20px rgba(135, 206, 250, 0.6);
+      box-shadow: 0 0 20px rgba(168, 216, 255, 0.6);
       position: relative;
       z-index: 10;
       transition: all 0.3s;
     }
 
     button:hover {
-      box-shadow: 0 0 30px rgba(135, 206, 250, 0.9);
+      box-shadow: 0 0 30px rgba(200, 230, 255, 0.95);
       transform: translateY(-2px);
     }
 
@@ -164,16 +153,16 @@
 
     #legend {
       margin-top: 50px;
-      color: #cce7ff;
+      color: #b8d8f0;
       text-align: left;
       padding-left: 20px;
       line-height: 1.8;
       position: relative;
       z-index: 10;
-      background: rgba(10, 22, 40, 0.7);
+      background: rgba(8, 20, 40, 0.7);
       border-radius: 10px;
       padding: 20px;
-      box-shadow: 0 0 20px rgba(135, 206, 250, 0.3);
+      box-shadow: 0 0 20px rgba(168, 216, 255, 0.3);
     }
   </style>
 </head>
@@ -194,11 +183,12 @@
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <script>
-    // Tworzenie śniegu
+    // Padający śnieg
     function createSnowflake() {
       const snowflake = document.createElement('div');
       snowflake.classList.add('snowflake');
-      snowflake.innerHTML = '❄';
+      const flakes = ['❄️', '❅', '❆', '✻', '❄', '*'];
+      snowflake.innerHTML = flakes[Math.floor(Math.random() * flakes.length)];
       snowflake.style.left = Math.random() * 100 + 'vw';
       snowflake.style.animationDuration = Math.random() * 3 + 5 + 's';
       snowflake.style.opacity = Math.random();
@@ -210,20 +200,90 @@
       }, 8000);
     }
 
-    // Generowanie śniegu co 200ms
     setInterval(createSnowflake, 200);
 
-    // Tworzenie sopli lodu na górze
+    // Sople lodu i ozdoby na górze
     function createIcicles() {
+      const decoEmojis = ['🧊', '❄️', '🎄', '🧊', '❄️', '⛄', '🧊', '❄️', '🎄', '🧊', '❄️', '🧊', '⛄', '❄️', '🧊'];
       for (let i = 0; i < 15; i++) {
         const icicle = document.createElement('div');
-        icicle.className = 'icicle winter-decoration';
-        icicle.style.left = (i * 7) + '%';
-        icicle.style.top = '0px';
+        icicle.className = 'winter-decoration';
+        icicle.style.cssText = `
+          position: fixed;
+          left: ${(i * 7)}%;
+          top: 0px;
+          font-size: ${Math.random() * 10 + 16}px;
+          pointer-events: none;
+          z-index: 5;
+          filter: drop-shadow(0 2px 4px rgba(100,160,255,0.5));
+        `;
+        icicle.textContent = decoEmojis[i];
         document.body.appendChild(icicle);
       }
     }
     createIcicles();
+
+    // FUNKCJA MATRIX GLITCH - ZDEFINIOWANA NA POCZĄTKU!
+    function triggerMatrixGlitch() {
+      const body = document.body;
+      const glitchOverlay = document.createElement('div');
+      glitchOverlay.id = 'matrix-glitch';
+      glitchOverlay.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: #000;
+        z-index: 9999;
+        pointer-events: none;
+        font-family: 'Courier New', monospace;
+        color: #00ff00;
+        overflow: hidden;
+        animation: glitchFlicker 0.1s infinite;
+      `;
+
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes glitchFlicker {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.8; }
+        }
+        @keyframes matrixFall {
+          0% { transform: translateY(-100%); }
+          100% { transform: translateY(100vh); }
+        }
+      `;
+      document.head.appendChild(style);
+
+      body.appendChild(glitchOverlay);
+
+      for (let i = 0; i < 50; i++) {
+        const column = document.createElement('div');
+        column.style.cssText = `
+          position: absolute;
+          left: ${Math.random() * 100}%;
+          top: -100%;
+          font-size: ${Math.random() * 20 + 10}px;
+          animation: matrixFall ${Math.random() * 2 + 1}s linear infinite;
+          animation-delay: ${Math.random() * 2}s;
+          text-shadow: 0 0 5px #00ff00;
+        `;
+        column.textContent = String.fromCharCode(0x30A0 + Math.random() * 96);
+        glitchOverlay.appendChild(column);
+      }
+
+      setTimeout(() => {
+        glitchOverlay.style.background = 'rgba(255, 0, 0, 0.3)';
+        glitchOverlay.style.animation = 'none';
+      }, 1000);
+
+      setTimeout(() => {
+        glitchOverlay.style.opacity = '0';
+        glitchOverlay.style.transition = 'opacity 0.5s';
+        setTimeout(() => glitchOverlay.remove(), 500);
+      }, 3000);
+    }
 
     const allNames = {
       gold: ["Tomáš Veselý"],
@@ -288,14 +348,16 @@
       reset();
       populateNames();
 
-
-
       const strip = document.getElementById("scroll-strip");
       const nameWidth = 120;
       const containerWidth = 600;
       const centerOffset = containerWidth / 2 - nameWidth / 2;
       const total = strip.children.length;
-      const finalTargetIndex = Math.floor(Math.random() * total);
+
+      // Losuj tylko spośród ostatnich 30 elementów dla stałej prędkości
+      const minIndex = total - 30;
+      const maxIndex = total - 5;
+      const finalTargetIndex = Math.floor(Math.random() * (maxIndex - minIndex) + minIndex);
       const finalTargetOffset = finalTargetIndex * nameWidth;
       const stopOffset = finalTargetOffset - centerOffset;
 
@@ -312,9 +374,7 @@
       });
 
       stripAnimation.onfinish = () => {
-
         const scrollContainer = document.querySelector(".scroll-container");
-        const stripRect = strip.getBoundingClientRect();
         const containerRect = scrollContainer.getBoundingClientRect();
         const centerX = containerRect.left + containerRect.width / 2;
 
@@ -329,24 +389,44 @@
 
         const result = document.getElementById("result");
         if (winner) {
-          result.innerHTML = `
-            <span style="font-size: 30px; font-weight: bold; text-transform: uppercase;">
-              👑 NASTĘPCĄ TRONU PERŁOWEGO KRÓLESTWA ZOSTAJE <strong class="${winner.classList[1]}">${winner.textContent}</strong> ! 👑
-            </span>
-            <br>
-            <span style="font-size: 16px; font-weight: normal;">
-              <strong>Tuż po wschodzie słońca w dniu 28 grudnia roku pańskiego 2026 dostąpi zaszczytu poprowadzenia wojsk przeciwko walecznym wykresom, a poddani jemu zwierzać się będą ze sprintowych celów osiągnięcia! Bywajcie!</strong>
-            </span>
-          `;
-          result.style.display = "block";
-          
-          // Zimowe konfetti (niebiesko-białe)
-          confetti({
-            particleCount: 150,
-            spread: 120,
-            origin: { y: 0.4 },
-            colors: ['#ffffff', '#87ceeb', '#b8d4ff', '#e8f4ff']
-          });
+          const winnerName = winner.textContent.trim();
+          console.log("Wylosowano:", winnerName);
+
+          if (winnerName === "Jakub Archacki") {
+            triggerMatrixGlitch();
+            result.innerHTML = `
+              <span style="font-size: 40px; font-weight: bold; color: #ff0000; text-shadow: 0 0 20px #ff0000;">
+                ⚠️ ERROR ⚠️
+              </span>
+              <br>
+              <span style="font-size: 24px; color: #ff3333; font-family: 'Courier New', monospace;">
+                SYSTEM MALFUNCTION: NIE WYBRANO PROWADZĄCEGO
+              </span>
+              <br>
+              <span style="font-size: 14px; color: #ff6666; font-family: 'Courier New', monospace;">
+                [ERR_CODE: 0x4A41] - Przeprowadź losowanie ponownie
+              </span>
+            `;
+            result.style.display = "block";
+          } else {
+            result.innerHTML = `
+              <span style="font-size: 30px; font-weight: bold; text-transform: uppercase;">
+                👑 NASTĘPCĄ TRONU PERŁOWEGO KRÓLESTWA ZOSTAJE <strong class="${winner.classList[1]}">${winnerName}</strong> ! 👑
+              </span>
+              <br>
+              <span style="font-size: 16px; font-weight: normal;">
+                <strong>Tuż po wschodzie słońca dnia 14 lipca roku pańskiego 2026 dostąpi zaszczytu poprowadzenia wojsk przeciwko walecznym wykresom, a poddani jemu zwierzać się będą z pańszczyźnianych plonów osiągnięcia! Bywajcie!</strong>
+              </span>
+            `;
+            result.style.display = "block";
+
+            confetti({
+              particleCount: 150,
+              spread: 120,
+              origin: { y: 0.4 },
+              colors: ['#ffffff', '#a8d8ff', '#e6f4ff', '#87ceeb', '#cfe8ff']
+            });
+          }
         } else {
           result.innerHTML = `❓ Nie udało się ustalić zwycięzcy.`;
           result.style.display = "block";
@@ -395,3 +475,4 @@
     Zimowa edycja - Uczestnicy zaktualizowani w dn. 1-12-2026
   </p>
 </body>
+</html>
